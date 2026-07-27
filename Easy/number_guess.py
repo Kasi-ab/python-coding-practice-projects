@@ -1,6 +1,6 @@
 import random
 
-print("==== WLECOME NUMBER GUESSING GAME ====")
+print("==== WELCOME NUMBER GUESSING GAME ====")
 score = 0
 range_ = input(">>Type a number: ")
 try:
