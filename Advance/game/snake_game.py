@@ -35,3 +35,46 @@ background_color = pygame.color(0,0,0)# we will fill background color as black
 black = pygame.Color(0,0,0)
 
 gameClock = pygame.time.Clock()
+
+#we will define Keys
+
+def getKey():
+    for event in pygame.event.get():
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_UP:
+                return KEY["UP"]
+            elif event.key == pygame.K_DOWN:
+                return KEY["DOWN"]
+            elif event.key == pygame.K_LEFT:
+                return KEY["LEFT"]
+            elif event.key == pygame.K_RIGHT:
+                return KEY["RIGHT"]
+            elif event.key == pygame.K_ESCAPE:
+                return "exit"
+            elif event.key == pygame.K_y:
+                return "yes"
+            elif event.key == pygame.K_n:
+                return "no"
+        if event.key == pygame.QUIT:
+            sys.exit(0)    
+
+def endGame():
+    message = game_over_font.render("Game Over ",1,pygame.Color("white"))
+    message_play_again = play_again_font.render("Play Again ? (Y/N)",1,pygame.Color("green"))
+    screen.blit(message,(320,240))
+    screen.blit(message_play_again,(302+12,240+40))
+
+    pygame.display.flip()
+    pygame.display.update()
+
+    mKey = getKey()           
+    while(mKey != "exit"):
+        if (mKey == "yes" ):
+            main()
+        elif (mKey == "no"):
+                break
+        mKey = getKey()
+        gameClock.tick(FPS)
+    sys.exit(0)
+    
+        
