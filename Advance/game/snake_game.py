@@ -9,7 +9,7 @@ pygame.display.set_caption("Snake Game")
 pygame.font.init()
 random.speed()
 
-#global constant
+# global constant
 speed = 0.30
 SNAKE_SIZE = 9
 APPLE_SIZE = SNAKE_SIZE
@@ -17,26 +17,27 @@ SEPARATION = 10
 SCREEN_HEIGHT = 600
 SCREEN_WIDTH = 800
 FPS = 25
-KEY ={"UP":1,"DOWN":2,"LEFT":3,"RIGHT":4}
+KEY = {"UP": 1, "DOWN": 2, "LEFT": 3, "RIGHT": 4}
 
-#initialise screen 
-screen = pygame.display.set_mode((SCREEN_HEIGHT,SCREEN_WIDTH),pygame.HWSURFACE)
+# initialise screen
+screen = pygame.display.set_mode((SCREEN_HEIGHT, SCREEN_WIDTH), pygame.HWSURFACE)
 # we have used hw surface which stands for hardware surface refers to using memory on the video card for storing
 # draws as opposed to main memory
 
-#resources
-score_font = pygame.font.Font(None,38)
-score_numb_font = pygame.font.Font(None,28)
-game_over_font = pygame.font.Font(None,48)
+# resources
+score_font = pygame.font.Font(None, 38)
+score_numb_font = pygame.font.Font(None, 28)
+game_over_font = pygame.font.Font(None, 48)
 play_again_font = score_numb_font
-score_msg = score_font.render("Score : ",1,pygame.Color("green"))
+score_msg = score_font.render("Score : ", 1, pygame.Color("green"))
 score_msg_size = score_font.size("Score")
-background_color = pygame.color(0,0,0)# we will fill background color as black
-black = pygame.Color(0,0,0)
+background_color = pygame.color(0, 0, 0)  # we will fill background color as black
+black = pygame.Color(0, 0, 0)
 
 gameClock = pygame.time.Clock()
 
-#we will define Keys
+# we will define Keys
+
 
 def getKey():
     for event in pygame.event.get():
@@ -56,25 +57,45 @@ def getKey():
             elif event.key == pygame.K_n:
                 return "no"
         if event.key == pygame.QUIT:
-            sys.exit(0)    
+            sys.exit(0)
+
 
 def endGame():
-    message = game_over_font.render("Game Over ",1,pygame.Color("white"))
-    message_play_again = play_again_font.render("Play Again ? (Y/N)",1,pygame.Color("green"))
-    screen.blit(message,(320,240))
-    screen.blit(message_play_again,(302+12,240+40))
+    message = game_over_font.render("Game Over ", 1, pygame.Color("white"))
+    message_play_again = play_again_font.render(
+        "Play Again ? (Y/N)", 1, pygame.Color("green")
+    )
+    screen.blit(message, (320, 240))
+    screen.blit(message_play_again, (302 + 12, 240 + 40))
 
     pygame.display.flip()
     pygame.display.update()
 
-    mKey = getKey()           
-    while(mKey != "exit"):
-        if (mKey == "yes" ):
+    mKey = getKey()
+    while mKey != "exit":
+        if mKey == "yes":
             main()
-        elif (mKey == "no"):
-                break
+        elif mKey == "no":
+            break
         mKey = getKey()
         gameClock.tick(FPS)
     sys.exit(0)
-    
-        
+
+
+def drawScore(score):
+    score_numb = score_numb_font.render(str(score), 1, pygame.Color("red"))
+    screen.blit(score_msg, (SCREEN_WIDTH - score_msg_size[0] - 60, 10))
+    screen.blit(score_numb, (SCREEN_WIDTH - 45, 14))
+
+
+def drawGameTime(gameTime):
+    game_time = score_font.render("Time:", 1, pygame.Color("white"))
+    game_time_numb = score_numb_font.render(
+        str(gameTime / 1000), 1, pygame.Color("white")
+    )
+    screen.blit(game_time, (30, 10))
+    screen.blit(game_time_numb, (105, 14))
+
+
+def main():
+    print("")
